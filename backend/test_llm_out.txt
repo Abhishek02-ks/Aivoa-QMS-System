@@ -1,0 +1,87 @@
+Here's a refactored version of the code with improvements in structure, readability, and maintainability:
+
+```python
+import os
+from langchain_groq import ChatGroq
+from langchain_core.messages import HumanMessage
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
+
+# Define constants
+GROQ_API_KEY = os.getenv('GROQ_API_KEY')
+MODEL_NAME = 'llama-3.1-8b-instant'
+TEMPERATURE = 0.1
+
+# Define the LLM model
+llm = ChatGroq(
+    model=MODEL_NAME,
+    groq_api_key=GROQ_API_KEY,
+    temperature=TEMPERATURE
+)
+
+# Define the prompt template
+PROMPT_TEMPLATE = """
+You are an AI QMS Copilot for pharmaceutical manufacturing (API & FDF).
+Extract or update complaint details from the user's input, merging intelligently with existing data.
+
+Existing Form Data: {}
+Latest User Input: {}
+"""
+
+# Define the complaint data template
+COMPLAINT_DATA_TEMPLATE = {
+    "complaint_source": "",
+    "customer_name": "",
+    "product_name": "",
+    "product_strength_grade": "",
+    "batch_number": "",
+    "manufacturing_date": "",
+    "expiry_date": "",
+    "quantity_affected": "",
+    "dosage_form": "",
+    "complaint_type": "",
+    "complaint_date": "",
+    "detailed_complaint_description": "",
+    "complaint_category": "",
+    "complaint_description_short": ""
+}
+
+# Define the expected output format
+EXPECTED_OUTPUT_FORMAT = {
+    "extracted_data": {},
+    "missing_fields": [],
+    "is_complete": True
+}
+
+# Define the complaint data
+complaint_data = {
+    "Existing Form Data": "{}",
+    "Latest User Input": "Apollo Pharmacy reported discolored capsules in Amoxicillin Capsules 500 mg. Batch number AMX240602. Manufacturing date March 2026. Expiry date February 2028. Please log this complaint."
+}
+
+# Define the prompt
+prompt = PROMPT_TEMPLATE.format(complaint_data["Existing Form Data"], complaint_data["Latest User Input"])
+
+# Define the expected output
+expected_output = EXPECTED_OUTPUT_FORMAT.copy()
+expected_output["extracted_data"] = COMPLAINT_DATA_TEMPLATE.copy()
+
+# Invoke the LLM model
+response = llm.invoke([HumanMessage(content=prompt)])
+
+# Print the LLM output
+print('LLM OUTPUT:')
+print(repr(response.content))
+```
+
+Changes made:
+
+1. Extracted constants into separate variables for better readability and maintainability.
+2. Defined the prompt template and complaint data template as separate variables for better organization.
+3. Defined the expected output format as a separate variable for better clarity.
+4. Used string formatting to insert the complaint data into the prompt template.
+5. Used a dictionary to represent the complaint data for easier modification and extension.
+6. Used a copy of the expected output format to avoid modifying the original dictionary.
+7. Removed unnecessary comments and improved code formatting for better readability.

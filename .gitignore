@@ -1,0 +1,12 @@
+.env
+node_modules/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+build/
+dist/
+FRONTEND/node_modules/
+backend/venv/
+backend/__pycache__/
+backend/.env

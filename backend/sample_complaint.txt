@@ -1,0 +1,52 @@
+CUSTOMER COMPLAINT REPORT
+==================================================
+Reference No.: CC-2026-00154
+Date of Complaint: 25 June 2026
+Complaint Source: Email
+==================================================
+
+COMPLAINANT DETAILS
+-------------------
+Customer Name: ABC Formulations Ltd.
+Contact Person: Mr. Rajesh Mehta (Quality Manager)
+Email: rajesh.mehta@abcformulations.com
+Phone: +91-98765-43210
+
+PRODUCT DETAILS
+---------------
+Product Name: Metformin Hydrochloride API
+Product Strength / Grade: IP/BP
+Batch / Lot Number: MFH260712A
+Manufacturing Date: 25 June 2026
+Expiry / Retest Date: Not Provided
+Quantity Affected: 25 kg (1 HDPE Drum)
+Dosage Form: API
+
+NATURE OF COMPLAINT
+-------------------
+Complaint Type: Contamination – Foreign Particulate Matter
+Complaint Category: Product Defect - Contamination / Foreign Particulate
+
+DETAILED COMPLAINT DESCRIPTION
+--------------------------------
+During incoming quality inspection at our facility, our QC team identified
+black foreign particulate matter in one 25 kg HDPE drum of Metformin
+Hydrochloride API (Batch MFH260712A, IP/BP grade). The particles appear to be
+embedded within the bulk API powder and were observed during visual screening
+using white background illumination.
+
+The affected drum has been immediately quarantined and tagged as "HOLD – Quality
+Suspect" pending investigation. We request an urgent investigation, replacement
+of the affected quantity, and a detailed CAPA report under your QMS procedures.
+
+INITIAL SEVERITY ASSESSMENT (by customer)
+------------------------------------------
+Potential Risk: High – foreign particulate in API may compromise finished
+product quality and patient safety.
+Requested Action: Replacement, RCA Report, and CAPA closure.
+
+ATTACHMENT: Photographs of contaminated drum available on request.
+
+Signed,
+Rajesh Mehta
+Quality Manager, ABC Formulations Ltd.

@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+langgraph
+langchain-groq
+langchain-core
+pydantic
+python-dotenv
+requests
+sqlalchemy
+pymysql
+pdfplumber
+python-docx
+python-multipart

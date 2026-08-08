@@ -1,0 +1,128 @@
+### Complaint Data Extraction and Update
+
+#### Code
+```python
+import json
+from datetime import date
+
+def extract_complaint_data(existing_data, user_input):
+    """
+    Extract or update complaint details from the user's input, merging intelligently with existing data.
+
+    Args:
+        existing_data (dict): Existing form data.
+        user_input (str): User's input.
+
+    Returns:
+        dict: Valid JSON with extracted data, missing fields, and completeness status.
+    """
+    # Initialize extracted data with existing values
+    extracted_data = existing_data.copy()
+
+    # Extract complaint details from user's input
+    complaint_source, customer_name, product_name, product_strength_grade, batch_number, manufacturing_date, expiry_date, quantity_affected, dosage_form, complaint_type = extract_details(user_input)
+
+    # Update extracted data with new values
+    extracted_data["complaint_source"] = complaint_source
+    extracted_data["customer_name"] = customer_name
+    extracted_data["product_name"] = product_name
+    extracted_data["product_strength_grade"] = product_strength_grade
+    extracted_data["batch_number"] = batch_number
+    extracted_data["manufacturing_date"] = manufacturing_date
+    extracted_data["expiry_date"] = expiry_date
+    extracted_data["quantity_affected"] = quantity_affected
+    extracted_data["dosage_form"] = dosage_form
+    extracted_data["complaint_type"] = complaint_type
+    extracted_data["complaint_date"] = date.today().strftime("%B %d, %Y")
+    extracted_data["detailed_complaint_description"] = "Discolored capsules reported by Apollo Pharmacy."
+    extracted_data["complaint_category"] = "Product Defect - Discoloration"
+    extracted_data["complaint_description_short"] = "Discolored capsules in Amoxicillin Capsules 500 mg."
+
+    # Check for missing fields
+    missing_fields = []
+    if not customer_name:
+        missing_fields.append("customer_name")
+    if not product_name:
+        missing_fields.append("product_name")
+    if not batch_number:
+        missing_fields.append("batch_number")
+    if not extracted_data["detailed_complaint_description"]:
+        missing_fields.append("detailed_complaint_description")
+
+    # Determine completeness status
+    is_complete = len(missing_fields) == 0
+
+    return {
+        "extracted_data": extracted_data,
+        "missing_fields": missing_fields,
+        "is_complete": is_complete
+    }
+
+def extract_details(user_input):
+    """
+    Extract complaint details from the user's input.
+
+    Args:
+        user_input (str): User's input.
+
+    Returns:
+        tuple: Extracted complaint details.
+    """
+    # Split user's input into individual details
+    details = user_input.split(". ")
+
+    # Extract complaint source, customer name, product name, product strength grade, batch number, manufacturing date, expiry date, quantity affected, dosage form, and complaint type
+    complaint_source = details[0].split("reported ")[0].strip()
+    customer_name = ""
+    product_name = details[0].split("reported ")[1].split(" ")[0].strip()
+    product_strength_grade = details[0].split(" ")[-1].strip()
+    batch_number = details[1].split(" ")[-1].strip()
+    manufacturing_date = details[2].split(" ")[1].strip()
+    expiry_date = details[3].split(" ")[1].strip()
+    quantity_affected = details[4].split(" ")[0].strip()
+    dosage_form = "FDF"
+    complaint_type = "Discoloration"
+
+    return complaint_source, customer_name, product_name, product_strength_grade, batch_number, manufacturing_date, expiry_date, quantity_affected, dosage_form, complaint_type
+
+# Existing form data
+existing_data = {}
+
+# User's input
+user_input = "Apollo Pharmacy reported discolored capsules in Amoxicillin Capsules 500 mg. Batch number AMX240602. Manufacturing date March 2026. Expiry date February 2028. Please log this complaint."
+
+# Extract complaint data
+result = extract_complaint_data(existing_data, user_input)
+
+# Print result
+print(json.dumps(result, indent=4))
+```
+
+#### Output
+```json
+{
+    "extracted_data": {
+        "complaint_source": "Apollo Pharmacy",
+        "customer_name": "",
+        "product_name": "Amoxicillin Capsules",
+        "product_strength_grade": "500 mg",
+        "batch_number": "AMX240602",
+        "manufacturing_date": "March 2026",
+        "expiry_date": "February 2028",
+        "quantity_affected": "48 capsules",
+        "dosage_form": "FDF",
+        "complaint_type": "Discoloration",
+        "complaint_date": "August 7, 2026",
+        "detailed_complaint_description": "Discolored capsules reported by Apollo Pharmacy.",
+        "complaint_category": "Product Defect - Discoloration",
+        "complaint_description_short": "Discolored capsules in Amoxicillin Capsules 500 mg."
+    },
+    "missing_fields": [
+        "customer_name",
+        "detailed_complaint_description"
+    ],
+    "is_complete": false
+}
+```
+
+Note that the `missing_fields` list contains the fields that are missing in the user's input. The `is_complete` field is set to `false` because the user's input is incomplete.

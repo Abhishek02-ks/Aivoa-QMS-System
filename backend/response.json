@@ -1,0 +1,33 @@
+{
+  "status": "success",
+  "data": {
+    "raw_text": "Apollo Pharmacy reported discolored capsules in Amoxicillin Capsules 500 mg. Batch number AMX240602. Manufacturing date March 2026. Expiry date February 2028. Please log this complaint.",
+    "current_form_data": {},
+    "chat_history": [],
+    "complaint_source": "",
+    "customer_name": "",
+    "product_name": "",
+    "product_strength_grade": "",
+    "batch_number": "",
+    "manufacturing_date": "",
+    "expiry_date": "",
+    "quantity_affected": "",
+    "dosage_form": "",
+    "complaint_type": "",
+    "complaint_date": "",
+    "detailed_complaint_description": "",
+    "complaint_category": "",
+    "complaint_description_short": "",
+    "severity": "Major",
+    "priority": "High",
+    "next_action": "Route to QA Investigation & Issue Replacement",
+    "initial_risk_assessment": "The complaint is categorized as a Major quality defect, potentially impacting the product's efficacy or safety, as per ICH Q9 risk management principles, which emphasize the importance of assessing and mitigating risks to ensure product quality.",
+    "root_cause": "The probable root cause of the complaint is related to a manufacturing or quality control issue, which may have resulted from inadequate process controls or insufficient testing. Further investigation is needed to determine the specific cause.",
+    "capa": "Corrective actions include a thorough review of the manufacturing process and quality control procedures to identify areas for improvement. Preventive actions involve implementing additional process controls, such as enhanced testing and inspection protocols, to prevent similar issues in the future. Retraining of personnel on updated procedures is also recommended.",
+    "is_duplicate": false,
+    "is_complete": false,
+    "missing_fields": [
+      "parsing_error"
+    ]
+  }
+}
